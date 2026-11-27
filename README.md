@@ -39,6 +39,33 @@ node server.js
 - `scoring.js` — keyword-coverage evaluation of the spoken transcript.
 - `public/` — single-page frontend: topic picker, examiner view with mic, feedback, and summary. Voice recognition and speech synthesis run entirely in the browser via the Web Speech API.
 
+## Quick smoke test
+
+With the app running (`node server.js` or `docker compose up`):
+
+```bash
+# 1. Topics list responds (7 entries incl. Mixed Viva)
+curl -s http://localhost:3000/api/topics | head -c 200
+
+# 2. Start a 3-question pointers session, note the sessionId
+curl -s -X POST http://localhost:3000/api/sessions \
+  -H 'Content-Type: application/json' \
+  -d '{"topicId":"pointers","count":3}'
+
+# 3. Read the first question
+curl -s http://localhost:3000/api/sessions/<sessionId>/question
+
+# 4. Answer it; expect a verdict, covered/missed key points, model answer
+curl -s -X POST http://localhost:3000/api/sessions/<sessionId>/answer \
+  -H 'Content-Type: application/json' \
+  -d '{"transcript":"a pointer stores the memory address of another variable, declared with a star"}'
+
+# 5. Session summary with per-question coverage
+curl -s http://localhost:3000/api/sessions/<sessionId>/summary
+```
+
+Then open http://localhost:3000 in Chrome/Edge: pick a topic, hear the question, answer by mic or typing, and confirm feedback plus the end-of-session summary appear.
+
 ## Honest limitations
 
 - **Scoring is keyword coverage, not understanding.** The evaluator checks whether your answer mentions each key point of the model answer (English and Telugu synonyms, with a basic negation guard). An answer that stuffs keywords without meaning can score high, and a correct answer in very different words can score low. Treat scores as practice feedback, not exam marks.

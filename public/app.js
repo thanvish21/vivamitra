@@ -161,9 +161,9 @@ async function submitAnswer() {
 }
 
 const VERDICT_TEXT = {
-  "excellent": "Excellent key-point coverage",
-  "good": "Good key-point coverage",
-  "partial": "Partial key-point coverage",
+  "excellent": "All key points mentioned",
+  "good": "Most key points mentioned",
+  "partial": "Some key points mentioned",
   "needs-work": "Key points missing"
 };
 
@@ -223,8 +223,8 @@ async function showSummary() {
   }
   const weakNames = Object.keys(s.weakTopics);
   $("weak").textContent = weakNames.length
-    ? "Revise again: " + weakNames.join(", ")
-    : "No weak topics in this round. Great job!";
+    ? "Below half coverage, worth revising: " + weakNames.join(", ")
+    : "Every topic reached at least half key-point coverage this round (keyword match).";
   show("summary");
 }
 
