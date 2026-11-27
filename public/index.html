@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VivaMitra — తెలుగు వివా ప్రాక్టీస్</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Home -->
+  <section id="home" class="screen">
+    <header class="brand">
+      <h1>VivaMitra</h1>
+      <p class="tagline">మీ వివా మిత్ర — speak your answers, in Telugu or English</p>
+    </header>
+    <p class="intro">Practice C-programming vivas aloud. Pick a topic, hear the examiner's question, and answer by voice. VivaMitra checks your key points and shows what you missed.</p>
+    <h2 class="pick">Choose your topic</h2>
+    <div id="topics" class="topic-grid"></div>
+    <div class="count-row">
+      <label for="count">Questions:</label>
+      <select id="count">
+        <option value="3">3</option>
+        <option value="5" selected>5</option>
+        <option value="10">10</option>
+      </select>
+      <label for="lang">Answer language:</label>
+      <select id="lang">
+        <option value="te-IN">తెలుగు</option>
+        <option value="en-IN">English</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- Viva session -->
+  <section id="viva" class="screen hidden">
+    <div class="viva-top">
+      <span id="progress" class="progress"></span>
+      <span id="viva-topic" class="viva-topic"></span>
+    </div>
+    <div class="card examiner">
+      <div class="card-label">Examiner asks</div>
+      <p id="q-te" class="q-te"></p>
+      <p id="q-en" class="q-en"></p>
+      <button id="replay" class="ghost">🔊 Replay question</button>
+    </div>
+    <div class="card answer">
+      <div class="card-label">Your answer — speak or type</div>
+      <div class="mic-row">
+        <button id="mic" class="mic" title="Tap to speak">🎙️</button>
+        <span id="mic-status" class="mic-status">Tap the mic and answer aloud</span>
+      </div>
+      <textarea id="transcript" rows="3" placeholder="Your spoken answer appears here — you can edit it before submitting"></textarea>
+      <button id="submit-answer" class="primary">Submit answer</button>
+    </div>
+  </section>
+
+  <!-- Feedback -->
+  <section id="feedback" class="screen hidden">
+    <div class="card">
+      <div id="verdict" class="verdict"></div>
+      <div id="coverage" class="coverage"></div>
+      <div class="chips-block">
+        <div class="card-label">You covered</div>
+        <div id="covered" class="chips"></div>
+      </div>
+      <div class="chips-block">
+        <div class="card-label">You missed</div>
+        <div id="missed" class="chips"></div>
+      </div>
+      <div class="model">
+        <div class="card-label">Model answer</div>
+        <p id="model-te" class="q-te"></p>
+        <p id="model-en" class="q-en"></p>
+        <button id="speak-model" class="ghost">🔊 Hear model answer</button>
+      </div>
+      <button id="next" class="primary"></button>
+    </div>
+  </section>
+
+  <!-- Summary -->
+  <section id="summary" class="screen hidden">
+    <div class="card">
+      <h2>Viva complete 🎉</h2>
+      <div id="score" class="score"></div>
+      <div id="per-question" class="per-question"></div>
+      <div id="weak" class="weak"></div>
+      <button id="restart" class="primary">Practice again</button>
+    </div>
+  </section>
+
+  <footer class="foot">VivaMitra · voice-first viva practice · Scaler × Wispr Flow — Build for Bharat</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
