@@ -39,6 +39,12 @@ node server.js
 - `scoring.js` — keyword-coverage evaluation of the spoken transcript.
 - `public/` — single-page frontend: topic picker, examiner view with mic, feedback, and summary. Voice recognition and speech synthesis run entirely in the browser via the Web Speech API.
 
+## Honest limitations
+
+- **Scoring is keyword coverage, not understanding.** The evaluator checks whether your answer mentions each key point of the model answer (English and Telugu synonyms, with a basic negation guard). An answer that stuffs keywords without meaning can score high, and a correct answer in very different words can score low. Treat scores as practice feedback, not exam marks.
+- **Voice input needs a Chromium browser** (Chrome or Edge) and a microphone. Speech recognition in Chrome is processed by Google's speech service; only the text transcript reaches this app, and sessions live in memory for up to an hour. Where voice input is unavailable, answers can be typed.
+- **Voice output** uses whatever Telugu/English voices the device has installed; if no Telugu voice exists, questions are read with the default voice.
+
 ## Roadmap
 
 - LLM-graded answers with nuanced feedback

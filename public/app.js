@@ -161,10 +161,10 @@ async function submitAnswer() {
 }
 
 const VERDICT_TEXT = {
-  "excellent": "Excellent! 🌟",
-  "good": "Good answer 👍",
-  "partial": "Partially there 🟡",
-  "needs-work": "Needs work 📖"
+  "excellent": "Excellent key-point coverage",
+  "good": "Good key-point coverage",
+  "partial": "Partial key-point coverage",
+  "needs-work": "Key points missing"
 };
 
 function renderFeedback(data) {
@@ -172,7 +172,7 @@ function renderFeedback(data) {
   const v = $("verdict");
   v.textContent = VERDICT_TEXT[r.verdict] || r.verdict;
   v.className = "verdict " + r.verdict;
-  $("coverage").textContent = `Key points covered: ${r.covered.length} of ${r.covered.length + r.missed.length}`;
+  $("coverage").textContent = `Key points mentioned: ${r.covered.length} of ${r.covered.length + r.missed.length} (keyword match)`;
 
   const cov = $("covered");
   cov.innerHTML = "";
@@ -183,7 +183,7 @@ function renderFeedback(data) {
     el.textContent = c;
     cov.appendChild(el);
   }
-  if (!r.covered.length) cov.innerHTML = '<span class="chip miss">none yet</span>';
+  if (!r.covered.length) cov.innerHTML = '<span class="chip miss">none detected</span>';
 
   const mis = $("missed");
   mis.innerHTML = "";
@@ -194,7 +194,7 @@ function renderFeedback(data) {
     el.textContent = m;
     mis.appendChild(el);
   }
-  if (!r.missed.length) mis.innerHTML = '<span class="chip">nothing — full marks!</span>';
+  if (!r.missed.length) mis.innerHTML = '<span class="chip good">no missed key points detected</span>';
 
   $("model-te").textContent = r.modelTe;
   $("model-en").textContent = r.modelEn;
@@ -206,12 +206,12 @@ function renderFeedback(data) {
     await loadQuestion();
   };
   show("feedback");
-  speak(r.verdict === "excellent" ? "చాలా బాగుంది!" : "మోడల్ ఆన్సర్ వినండి", "te-IN");
+  speak(r.verdict === "excellent" ? "చాలా బాగుంది" : "మోడల్ ఆన్సర్ వినండి", "te-IN");
 }
 
 async function showSummary() {
   const s = await api(`/api/sessions/${sessionId}/summary`);
-  $("score").textContent = `${s.scorePct}% overall`;
+  $("score").textContent = `${s.scorePct}% key-point coverage`;
   const pq = $("per-question");
   pq.innerHTML = "";
   for (const r of s.perQuestion) {

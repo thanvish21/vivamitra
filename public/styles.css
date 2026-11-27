@@ -111,6 +111,9 @@ button.ghost {
   background: #064e3b; color: var(--good);
 }
 .chips.missed .chip, .chip.miss { background: #450a0a; color: var(--bad); }
+.chip.good, .chips.missed .chip.good { background: #064e3b; color: var(--good); }
+.privacy-note { color: #64748b; font-size: .78rem; margin-top: 10px; line-height: 1.45; }
+.scoring-note { color: #64748b; font-size: .78rem; margin-top: 12px; line-height: 1.45; }
 
 .model { border-top: 1px solid #334155; padding-top: 14px; margin-top: 6px; margin-bottom: 14px; }
 

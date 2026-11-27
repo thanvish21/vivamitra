@@ -8,18 +8,50 @@ function normalize(text) {
     .trim();
 }
 
+const NEG_LATIN = new Set(["not", "no", "never", "isnt", "doesnt", "dont", "cannot", "cant", "without", "isn't", "doesn't", "don't", "can't"]);
+// Telugu negations usually follow the verb, so both sides of a match are checked.
+const NEG_TE = ["కాదు", "లేదు", "వద్దు", "అవ్వదు", "రాదు", "చేయదు", "య్యరు", "డరు"];
+
+// A term that itself carries a negation ("టైప్ లేదు", "does not check")
+// is exempt from the negation guard.
+function termSelfNegated(t) {
+  if (/^[\x20-\x7E]+$/.test(t)) return t.split(" ").some((tok) => NEG_LATIN.has(tok));
+  return NEG_TE.some((w) => t.includes(w));
+}
+
+// A term match is rejected when a negation word appears just around it
+// ("a pointer is NOT a variable that stores a memory address").
+function isNegated(norm, matchIndex, matchLen) {
+  const before = norm.slice(0, matchIndex).trim().split(" ").slice(-6);
+  if (before.some((tok) => NEG_LATIN.has(tok))) return true;
+  const tail = norm.slice(Math.max(0, matchIndex - 12), matchIndex + matchLen + 7);
+  return NEG_TE.some((w) => tail.includes(w));
+}
+
 function termMatches(normTranscript, term) {
   const t = normalize(term);
   if (!t) return false;
-  // Latin terms match whole tokens, or as a token prefix when the term is at
+  // Latin terms match whole phrases, or as a token prefix when the term is at
   // least 4 letters ("compare" matches "comparison"). Non-Latin (Telugu)
   // terms match as substrings.
+  const negatable = !termSelfNegated(t);
   if (/^[\x20-\x7E]+$/.test(t)) {
     const padded = " " + normTranscript + " ";
-    if (padded.includes(" " + t + " ")) return true;
-    return normTranscript.split(" ").some((tok) => t.length >= 4 && tok.startsWith(t));
+    const pi = padded.indexOf(" " + t + " ");
+    if (pi >= 0) return !negatable || !isNegated(normTranscript, pi, t.length);
+    const tokens = normTranscript.split(" ");
+    let idx = 0;
+    for (const tok of tokens) {
+      if (t.length >= 4 && tok.startsWith(t)) {
+        return !negatable || !isNegated(normTranscript, idx, tok.length);
+      }
+      idx += tok.length + 1;
+    }
+    return false;
   }
-  return normTranscript.includes(t);
+  const ti = normTranscript.indexOf(t);
+  if (ti < 0) return false;
+  return !negatable || !isNegated(normTranscript, ti, t.length);
 }
 
 function evaluate(transcript, question) {
